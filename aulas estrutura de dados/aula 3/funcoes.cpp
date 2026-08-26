@@ -5,3 +5,9 @@ int fatorial(int num){
     }
     return aux;
 }
+
+bool primo (int num){
+    
+
+
+}
