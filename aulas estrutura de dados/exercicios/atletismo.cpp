@@ -3,8 +3,7 @@
 
 using namespace std;
 
-// Função extra exigida pelo enunciado: recebe um parâmetro e retorna um valor.
-// Classifica o tempo de um atleta em uma categoria (0 = Excelente, 1 = Bom, 2 = Precisa Melhorar)
+
 int classificar(float tempo) {
     if (tempo < 11.00)
         return 0; // Excelente
@@ -35,7 +34,7 @@ int main() {
             precisaMelhorar++;
     }
 
-    // Melhor, pior e tempo médio
+  
     float melhor = tempos[0];
     float pior = tempos[0];
     float soma = 0;
@@ -47,7 +46,6 @@ int main() {
     }
     float media = soma / N;
 
-    // Ordena em ordem decrescente (bubble sort, sem usar algorithm/vector)
     for (int i = 0; i < N - 1; i++) {
         for (int j = 0; j < N - 1 - i; j++) {
             if (tempos[j] < tempos[j + 1]) {
@@ -58,7 +56,7 @@ int main() {
         }
     }
 
-    // Saída formatada
+    
     cout << fixed << setprecision(2);
     cout << "\nExcelente: " << excelente << " atletas" << endl;
     cout << "Bom: " << bom << " atletas" << endl;
@@ -75,7 +73,7 @@ int main() {
     }
     cout << endl;
 
-    delete[] tempos; // libera a memória alocada dinamicamente
+    delete[] tempos; 
 
     return 0;
 }
