@@ -12,7 +12,7 @@ struct Carro {
 
 bool ordena(const Carro &a, const Carro &b){
     return (a.valor > b.valor) || // primeiro criterio
-    (a.valor == b.valor && a.ano < b.ano) || //segundo criteiro
+    (a.valor == b.valor && a.ano > b.ano) || //segundo criteiro
     (a.valor == b.valor && a.ano == b.ano && a.modelo < b.modelo); //terceiro criteiro
 }
 
@@ -21,7 +21,7 @@ int main(){
    
     int N=0;
     cin >> N;
-    Carro *carros = new Carro[N];
+    Carro carros[N];
     for(int i =0; i<N;i++){
         cin >> carros[i].modelo;
         cin >> carros[i].valor;

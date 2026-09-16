@@ -1,0 +1,1 @@
+sort(tempos, tempos + N);
