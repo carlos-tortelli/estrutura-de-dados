@@ -50,7 +50,7 @@ int main(){
     cout << "Velocidade com infração gravissima: " << Gravissima << endl;
     cout << "Menor velocidade: " << velocidade[0] << " KM/h" << endl;
     cout << "Maior velocidade: " << velocidade[N-1] << " KM/h" << endl;
-    cout << "Velocidade Media: " << total / N << "KM/h" << endl;
+    cout << "Velocidade Media: " << total / N << " KM/h" << endl;
 
     sort(velocidade, velocidade + N, ordenaCrescente);
     for(int i=0; i<N; i++){
