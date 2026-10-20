@@ -12,26 +12,65 @@ struct Paciente{
 int main(){
     queue<Paciente>atendimentoNormal;
     queue<Paciente>atendimentoPrioritario;
-    queue<Paciente>atendidos;
     Paciente aux;
+    int opcao;
 
     while(true){
-        cout << "Digite seu nome, idade e tipo de atendimento (Normal/Prioritario) ou Fim para sair: " << endl;
-        getline(cin, aux.nome);
-        if(aux.nome == "Fim"){
+        cout << "\n1 - Entrada de cliente" << endl;
+        cout << "2 - Atendimento" << endl;
+        cout << "0 - Sair" << endl;
+        cout << "Escolha uma opcao: ";
+        cin >> opcao;
+        cin.ignore();
+
+        if(opcao == 0){
             break;
         }
-        if(aux.idade >=60){
-            aux.tipoAtendimento = "Prioritario";
-            atendimentoPrioritario.push(aux);
+        if(opcao == 1){
+            cout << "Digite o nome: ";
+            getline(cin,aux.nome);
+
+            cout << "Digite a idade: ";
+            cin >> aux.idade;
+            cin.ignore();
+
+            cout << "Digite o tipo (Prioritario/Normal): ";
+            getline(cin, aux.tipoAtendimento);
+
+            if (aux.idade >= 60 ||
+                aux.tipoAtendimento == "Prioritario") {
+                atendimentoPrioritario.push(aux);
+                cout << "Cliente na fila prioritaria!" << endl;
+            }
+            else {
+                atendimentoNormal.push(aux);
+                cout << "Cliente na fila normal!" << endl;
+            }
         }
-        else if(aux.tipoAtendimento == "Prioritario"){
-            atendimentoPrioritario.push(aux);
+        else if (opcao == 2) {
+            if (!atendimentoPrioritario.empty()) {
+                cout << "Proximo cliente: "
+                     << atendimentoPrioritario.front().nome
+                     << endl;
+
+                atendimentoPrioritario.pop();
+            }
+            else if (!atendimentoNormal.empty()) {
+                cout << "Proximo cliente: "
+                     << atendimentoNormal.front().nome
+                     << endl;
+
+                atendimentoNormal.pop();
+            }
+            else {
+                cout << "Nao ha clientes aguardando atendimento."
+                     << endl;
+            }
         }
-        else{
-            aux.tipoAtendimento = "Normal";
-            atendimentoNormal.push(aux);
+        else {
+            cout << "Opcao invalida!" << endl;
         }
+        
     }
 
     return 0;
