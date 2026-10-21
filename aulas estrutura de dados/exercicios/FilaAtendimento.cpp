@@ -16,7 +16,7 @@ int main(){
     int opcao;
 
     while(true){
-        cout << "\n1 - Entrada de cliente" << endl;
+        cout << "\n1 - Entrada de paciente" << endl;
         cout << "2 - Atendimento" << endl;
         cout << "0 - Sair" << endl;
         cout << "Escolha uma opcao: ";
@@ -34,36 +34,36 @@ int main(){
             cin >> aux.idade;
             cin.ignore();
 
-            cout << "Digite o tipo (Prioritario/Normal): ";
+            cout << "Paciente o tipo (Prioritario/Normal): ";
             getline(cin, aux.tipoAtendimento);
 
             if (aux.idade >= 60 ||
                 aux.tipoAtendimento == "Prioritario") {
                 atendimentoPrioritario.push(aux);
-                cout << "Cliente na fila prioritaria!" << endl;
+                cout << "Paciente na fila prioritaria!" << endl;
             }
             else {
                 atendimentoNormal.push(aux);
-                cout << "Cliente na fila normal!" << endl;
+                cout << "Paciente na fila normal!" << endl;
             }
         }
         else if (opcao == 2) {
             if (!atendimentoPrioritario.empty()) {
-                cout << "Proximo cliente: "
+                cout << "Proximo Paciente: "
                      << atendimentoPrioritario.front().nome
                      << endl;
 
                 atendimentoPrioritario.pop();
             }
             else if (!atendimentoNormal.empty()) {
-                cout << "Proximo cliente: "
+                cout << "Proximo Paciente: "
                      << atendimentoNormal.front().nome
                      << endl;
 
                 atendimentoNormal.pop();
             }
             else {
-                cout << "Nao ha clientes aguardando atendimento."
+                cout << "Nao ha paciente aguardando atendimento."
                      << endl;
             }
         }
