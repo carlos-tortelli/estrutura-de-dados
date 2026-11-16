@@ -76,6 +76,7 @@ namespace UPF{
             }
             return contador;
         }
+            
 
         UPF::node* find(const std::string &s){
             node *p = first;
@@ -83,13 +84,11 @@ namespace UPF{
             while(p!=nullptr){
                 if(p->value == s){
                     return p;
+                    }
+                    p = p->next;
                 }
-                else{
-                    p = nullptr;
-                }
-
-            }
-    
+                
+            return nullptr;
         }
 
     };//struct list
