@@ -65,30 +65,67 @@ namespace UPF{
             
         }
 
-        int count(const std::string &s){
-            node *p = first;
-            int contador = 0;
-            while(p!=nullptr){
-                if(p->value == s){
-                    contador++;
-                }
-                p = p->next;
-            }
-            return contador;
-        }
-            
-
-        UPF::node* find(const std::string &s){
-            node *p = first;
-
+         UPF::node* find(const std::string &s){
+            node *p = first; //Pega o end. do primeiro nodo                                                                            
             while(p!=nullptr){
                 if(p->value == s){
                     return p;
-                    }
-                    p = p->next;
                 }
-                
+                p = p->next; // Vai para o proximo                                                                                     
+            }
             return nullptr;
+        }
+
+        int count(const std::string &s){
+            node *p = first; //Pega o end. do primeiro nodo                                                                            
+            int count = 0;
+            while(p!=nullptr){
+		if(p->value == s){
+                    count++;
+	            }
+                p = p->next; // Vai para o proximo                                                                                     
+            }
+            return count;
+        }
+//aula 13
+        void erase(UPF::node* p){ // p possui o endereço de memoria a ser deletado
+            if(p == first){//é o primeiro 
+                first = first ->next;
+                first->previous =nullptr;
+            }
+
+            if(p == last){//é o ultimo
+                last = last-> previous;
+                last-> next = nullptr;
+            }
+
+            if(p->previous != nullptr){//existe um anterior
+                p->previous->next = p->next;
+            }
+
+            if(p->next !=nullptr){//existe posterior
+                p->next->previous = p->previous;
+            }   
+            delete p;
+            num_nodes--;
+        }
+        
+        void pop_front(){
+            erase(first);
+        }
+
+        void pop_back(){
+            erase(last);
+        }
+
+        void remove(const std::string &s){
+            node *p = first; //pega o endereço do primeiro nodo
+                while(p!=nullptr){ // percorre a lista e verifica se esta vazia
+                if(p->value == s){
+                    erase (p); //erase ja arruma o encadeamento e atualiza a lista
+                }
+                p = p->next; //vai para o proximo
+            }
         }
 
     };//struct list
