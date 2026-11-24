@@ -6,3 +6,31 @@ fila
 vector
 ponteiro
 struct
+
+Aula	Conteúdo
+Aula 1	Introdução ao C++, cin, cout, if/else, switch, while, do-while e for.
+Aula 2	Vetores (arrays), matrizes, índices e laços de repetição.
+Aula 3	Funções, parâmetros, passagem de valores, retorno, assert e introdução a testes.
+Aula 4	Algoritmos de ordenação: Bubble Sort, Selection Sort, Insertion Sort e template.
+Aula 5	Ordenação com sort() e funções comparadoras (crescente e decrescente).
+Aula 6	struct, vetores de structs e ordenação com múltiplos critérios.
+Aula 7	Exercícios de ordenação e structs: corrida de lesmas e quadro de medalhas.
+Aula 8	Pilha (stack): LIFO, push, pop, top, size, empty e exercícios.
+Aula 9	Fila (queue): FIFO, push, pop, front, back, empty e fila com struct.
+Aula 10	Ponteiros: *, &, **, endereços de memória, alocação dinâmica, new, delete e recursividade.
+Aula 11	Vector: push_back, pop_back, size, find, iteradores e percursos reversos.
+Aula 12	Lista duplamente encadeada: nodos, first, last, previous, next, inserção, busca e remoção.
+Aula 13	List (std::list): push_front, push_back, pop_front, pop_back, sort, remove_if, count_if e iteradores.
+
+
+Aula 8 — Pilha
+
+Aula 9 — Fila
+
+Aula 10 — Ponteiros
+
+Aula 11 — Vector
+
+Aulas 12 e 13 — Listas
+
+Aulas 6 e 7 — Struct
