@@ -95,23 +95,52 @@ struct list {
     }
   }
 
-  void insere_apos(const std::string &s1,const std::string &s2){
-        
+      // Função que insere o valor s1 depois do nodo que contém s2
+    void insere_apos(const std::string &s1, const std::string &s2) {
+
+        // Procura o nodo que contém s2 e guarda seu endereço em f
         node *f = find(s2);
-        if (first == nullptr || f == nullptr){   
-            push_back(s1);              
+
+        // Verifica se a lista está vazia OU se s2 não foi encontrado
+        if (first == nullptr || f == nullptr) {
+
+            // Se uma das condições for verdadeira, insere s1 no final
+            push_back(s1);
+
         } else {
-             node *p = new node();
-             p->previous = f;
-             p->next = f->next;
-             p->value = s1;
-             f->next = p;
-             f->next->previous = p; 
-            if(f == last){
-              last= p;
-            } 
-            num_nodes ++;        
-      }             
+
+            // Cria um novo nodo na memória e guarda seu endereço em p
+            node *p = new node();
+
+            // O anterior do novo nodo será o nodo encontrado (f)
+            p->previous = f;
+
+            // O próximo do novo nodo será o antigo próximo de f
+            p->next = f->next;
+
+            // Armazena s1 no novo nodo
+            p->value = s1;
+
+            // Faz o nodo encontrado apontar para o novo nodo
+            f->next = p;
+
+            // Verifica se existe algum nodo depois do novo nodo
+            if (p->next != nullptr) {
+
+                // Faz esse próximo nodo apontar de volta para p
+                p->next->previous = p;
+            }
+
+            // Verifica se f era o último nodo da lista
+            if (f == last) {
+
+                // Se era, o novo nodo passa a ser o último
+                last = p;
+            }
+
+            // Incrementa a quantidade de nodos da lista
+            num_nodes++;
+        }
     }
   };
 }  // namespace UPF
